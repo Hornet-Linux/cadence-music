@@ -67,6 +67,46 @@ export interface AuthResponse {
   user: PublicUser;
 }
 
+// ---- Device pairing (sign in an Apple TV with a phone) ----------------------
+
+export interface DeviceStartRequest {
+  /** Shown on the phone when approving, e.g. "Living room Apple TV". */
+  deviceName?: string;
+}
+
+export interface DeviceStartResponse {
+  /** Long secret only the device holds; used to poll. */
+  deviceCode: string;
+  /** Short code to show on screen, e.g. "BCDF-GHJK". */
+  userCode: string;
+  /** Address to put in the QR code. */
+  verificationUrl: string;
+  expiresIn: number;
+  /** Seconds between polls. */
+  interval: number;
+}
+
+export interface DevicePollRequest {
+  deviceCode: string;
+}
+
+export type DevicePollResponse =
+  | { status: "pending" }
+  | ({ status: "approved" } & AuthResponse);
+
+export interface DeviceInfoResponse {
+  userCode: string;
+  deviceName: string;
+  expiresAt: number;
+  alreadyApproved: boolean;
+}
+
+export interface DeviceApproveRequest {
+  userCode: string;
+  /** False refuses the device. Defaults to approving. */
+  approve?: boolean;
+}
+
 export interface ServerTrack {
   id: string;
   title: string;

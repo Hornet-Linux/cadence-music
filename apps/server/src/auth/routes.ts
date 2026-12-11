@@ -26,6 +26,7 @@ import type { ActiveOidc } from "./oidcSettings.js";
 import { MAX_PASSWORD, checkPassword } from "./passwords.js";
 import { RateLimiter } from "./rateLimit.js";
 import { registerAccountRoutes } from "./account.js";
+import { registerDevicePairing } from "./devicePairing.js";
 import { createSession, deleteSession, userForToken } from "./sessions.js";
 import { clearSessionCookie, sessionCredential } from "./webSession.js";
 import { recordSecurityEvent } from "../admin/audit.js";
@@ -499,4 +500,5 @@ export function registerAuthRoutes(
   );
 
   registerAccountRoutes(app, { db, config, requireUser });
+  registerDevicePairing(app, { db, config, requireUser });
 }
