@@ -1,0 +1,43 @@
+# XcodeGen spec for the Apple TV app. Run `xcodegen generate` in this folder
+# to produce CadenceTV.xcodeproj (no Xcode project file is checked in).
+name: CadenceTV
+options:
+  bundleIdPrefix: net.hornetlinux
+  deploymentTarget:
+    tvOS: "16.0"
+targets:
+  CadenceTV:
+    type: application
+    platform: tvOS
+    sources: [CadenceTV]
+    scheme:
+      testTargets: [CadenceTVTests]
+    info:
+      path: CadenceTV/Info.plist
+      properties:
+        CFBundleDisplayName: Cadence
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UIBackgroundModes: [audio]
+        # Plain http is allowed only to local-network servers (IPs, .local names,
+        # single-label hosts); anything on the internet must be https.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.hornetlinux.cadencemusic.tv
+        SWIFT_VERSION: "5.0"
+        # Unsigned by default, like the iOS app; set your team to run on a real Apple TV.
+        CODE_SIGNING_ALLOWED: "NO"
+  CadenceTVTests:
+    type: bundle.unit-test
+    platform: tvOS
+    sources: [CadenceTVTests]
+    dependencies:
+      - target: CadenceTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.hornetlinux.cadencemusic.tv.tests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: "YES"
+        CODE_SIGNING_ALLOWED: "NO"

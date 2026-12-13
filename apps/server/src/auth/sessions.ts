@@ -81,6 +81,7 @@ export function deviceLabel(userAgent: string | null | undefined): string {
   const ua = (userAgent ?? "").trim();
   if (!ua) return "Unknown device";
   if (/Cadence/i.test(ua) && /Electron/i.test(ua)) return "Cadence desktop app";
+  if (/Cadence-tvOS|Apple ?TV|tvOS/i.test(ua)) return "Cadence for Apple TV";
   // The Android app is a WebView (marked "; wv)") or native calls through okhttp.
   if (/Android/i.test(ua) && (/; wv\)/i.test(ua) || /Cadence/i.test(ua))) return "Cadence for Android";
   if (/okhttp/i.test(ua)) return "Cadence for Android";

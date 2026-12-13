@@ -249,7 +249,9 @@ jobs:
 
   server-docker:
     name: Server · Docker image & smoke test
-    runs-on: ubuntu-latest
+    # Playwright 1.55 (web-e2e.sh) can't install its system libraries on Ubuntu 26.04,
+    # which ubuntu-latest now is. Move on when Playwright is upgraded.
+    runs-on: ubuntu-24.04
     needs: [server]
     steps:
       - uses: actions/checkout@v7
