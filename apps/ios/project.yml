@@ -5,10 +5,12 @@ options:
   bundleIdPrefix: net.hornetlinux
   deploymentTarget:
     iOS: "16.0"
+    visionOS: "1.0"
 targets:
   Cadence:
     type: application
     platform: iOS
+    supportedDestinations: [iOS, visionOS]
     sources: [Cadence]
     scheme:
       testTargets: [CadenceTests]
@@ -19,13 +21,16 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         INFOPLIST_FILE: Cadence/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        TARGETED_DEVICE_FAMILY: "1,2"
+        # visionOS needs a layered icon.
+        "ASSETCATALOG_COMPILER_APPICON_NAME[sdk=xr*]": AppIconVision
+        TARGETED_DEVICE_FAMILY: "1,2,7"
         SWIFT_VERSION: "5.0"
         # Built unsigned; Sideloadly / AltStore re-sign it with your free Apple ID.
         CODE_SIGNING_ALLOWED: "NO"
   CadenceTests:
     type: bundle.unit-test
     platform: iOS
+    supportedDestinations: [iOS, visionOS]
     sources: [CadenceTests]
     dependencies:
       - target: Cadence

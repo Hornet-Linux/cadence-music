@@ -48,8 +48,17 @@ struct PlayerView: View {
             Button("Later", role: .cancel) {}
         } message: { found in
             Text("Cadence \(found.displayVersion) is out; you have \(currentVersion). "
-                + "Updates are not installed automatically: download the new Cadence.ipa from the release page and install it the same way as before.")
+                + "Updates are not installed automatically: \(updateSteps)")
         }
+    }
+
+    private var updateSteps: String {
+        #if os(visionOS)
+        // The released Cadence.ipa is built for iPhone and iPad only.
+        return "get the new source from the release page and run it from Xcode again."
+        #else
+        return "download the new Cadence.ipa from the release page and install it the same way as before."
+        #endif
     }
 
     private var updatePresented: Binding<Bool> {

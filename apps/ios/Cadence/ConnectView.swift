@@ -80,7 +80,9 @@ struct ConnectView: View {
                         .padding(.vertical, 24)
                         .frame(maxWidth: .infinity, minHeight: proxy.size.height)
                 }
+                #if !os(visionOS)
                 .scrollDismissesKeyboard(.interactively)
+                #endif
             }
         }
         .alert("This connection isn't encrypted", isPresented: insecurePresented, presenting: pendingInsecure) { pending in
@@ -131,7 +133,7 @@ struct ConnectView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if draftIsOnLocalNetwork {
-                Text("iOS will ask whether Cadence may find devices on your local network. Choose Allow, or it cannot reach a server at home.")
+                Text("Your device will ask whether Cadence may find devices on your local network. Choose Allow, or it cannot reach a server at home.")
                     .font(.footnote)
                     .foregroundColor(Palette.secondaryText.color)
                     .multilineTextAlignment(.center)

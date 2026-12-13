@@ -103,6 +103,25 @@ const icon = png(1024, 3, (x, y) => {
 });
 writeFileSync(join(assets, "AppIcon.appiconset", "icon.png"), icon);
 
+// visionOS icon: the same artwork as two layers, so the mark floats above the background.
+const vision = join(assets, "AppIconVision.solidimagestack");
+const info = { author: "xcode", version: 1 };
+const json = (path, value) => writeFileSync(join(path, "Contents.json"), JSON.stringify(value, null, 2) + "\n");
+const layers = {
+  Front: png(1024, 4, (x, y) => [...ink, Math.round(255 * coverage(x, y, 1))]),
+  Back: png(1024, 3, (x, y) => mix(top, bottom, (x + y) / 2046)),
+};
+mkdirSync(vision, { recursive: true });
+json(vision, { info, layers: Object.keys(layers).map((n) => ({ filename: `${n}.solidimagestacklayer` })) });
+for (const [name, image] of Object.entries(layers)) {
+  const layer = join(vision, `${name}.solidimagestacklayer`);
+  const set = join(layer, "Content.imageset");
+  mkdirSync(set, { recursive: true });
+  json(layer, { info });
+  json(set, { images: [{ filename: `${name.toLowerCase()}.png`, idiom: "vision", scale: "2x" }], info });
+  writeFileSync(join(set, `${name.toLowerCase()}.png`), image);
+}
+
 // Launch logo: the mark alone on a transparent square, in one colour per appearance.
 function logo(size, color) {
   const scale = 1024 / size;
