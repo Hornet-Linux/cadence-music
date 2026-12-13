@@ -67,7 +67,7 @@ enum AppleIntelligence {
     /// Whether the model can run right now, and why not when it can't.
     static func availability() -> (available: Bool, reason: String?) {
         #if canImport(FoundationModels)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, visionOS 26.0, *) {
             switch SystemLanguageModel.default.availability {
             case .available:
                 return (true, nil)
@@ -85,7 +85,7 @@ enum AppleIntelligence {
         let state = availability()
         guard state.available else { throw Failure.unavailable(state.reason ?? "Apple Intelligence is unavailable") }
         #if canImport(FoundationModels)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, visionOS 26.0, *) {
             let session = LanguageModelSession(instructions: prompt.instructions)
             let options = GenerationOptions(temperature: prompt.temperature)
             let response = try await session.respond(to: prompt.prompt, options: options)

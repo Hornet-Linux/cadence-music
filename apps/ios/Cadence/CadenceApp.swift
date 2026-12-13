@@ -10,6 +10,10 @@ struct CadenceApp: App {
 
     var body: some Scene {
         WindowGroup { RootView() }
+        #if os(visionOS)
+            // A landscape window wide enough for the web player's sidebar layout.
+            .defaultSize(width: 1280, height: 800)
+        #endif
     }
 }
 
