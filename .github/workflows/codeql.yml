@@ -41,16 +41,23 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: github/codeql-action/init@v4
-        with:
-          languages: ${{ matrix.language }}
-          build-mode: ${{ matrix.build-mode }}
-      - name: Build the Android app
+      # Build once before CodeQL starts tracing, so nothing has to be downloaded under
+      # the tracer (Gradle failed to fetch the Compose plugin there).
+      - name: Download the Android build's dependencies
         if: matrix.language == 'java-kotlin'
         working-directory: apps/android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --no-build-cache assembleDebug
+          ./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process assembleDebug
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+      # Compile again from clean, in the Gradle process itself, where CodeQL can see it.
+      - name: Build the Android app for analysis
+        if: matrix.language == 'java-kotlin'
+        working-directory: apps/android
+        run: ./gradlew --no-daemon --no-build-cache -Pkotlin.compiler.execution.strategy=in-process clean assembleDebug
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
